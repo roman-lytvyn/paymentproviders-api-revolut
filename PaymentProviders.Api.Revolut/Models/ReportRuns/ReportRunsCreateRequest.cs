@@ -4,9 +4,8 @@ namespace PaymentProviders.Api.Revolut.Models;
 
 public class ReportRunsCreateRequest
 {
-    /// <summary>Filtering parameters to be applied to the report. For <c>settlement_report</c> and <c>custom_report</c>, <c>from</c> and <c>to</c> are evaluated against the transaction <c>created_date</c>, not the original payment-start timeframe or the <c>payment_created_date</c> and <c>payment_captured_date</c> columns.</summary>
     [JsonProperty("filter")]
-    public ReportRunFilter? Filter { get; set; }
+    public ReportRunsCreateRequestFilter? Filter { get; set; }
 
     /// <summary>Format of the generated report file.</summary>
     [JsonProperty("format")]
@@ -17,7 +16,6 @@ public class ReportRunsCreateRequest
     [JsonProperty("type")]
     public string? Type { get; set; }
 
-    /// <summary>Further options to customise the report.</summary>
     [JsonProperty("options")]
-    public ReportRunSettlementOptions? Options { get; set; }
+    public ReportRunsCreateRequestOptions? Options { get; set; }
 }

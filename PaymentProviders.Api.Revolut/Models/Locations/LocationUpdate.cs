@@ -13,7 +13,6 @@ public class LocationUpdate
     [JsonProperty("type")]
     public string? Type { get; set; }
 
-    /// <summary>Additional details of the online location to update. Only the fields provided in the request are updated; any omitted fields retain their current values.</summary>
     [JsonProperty("details")]
-    public LocationUpdateOnlineDetails? Details { get; set; }
+    public LocationUpdateDetails? Details { get; set; }
 }

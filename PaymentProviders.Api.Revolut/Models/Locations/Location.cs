@@ -18,7 +18,6 @@ public class Location
     [JsonProperty("type")]
     public string? Type { get; set; }
 
-    /// <summary>Additional details of the location.</summary>
     [JsonProperty("details")]
-    public LocationOnlineDetails? Details { get; set; }
+    public LocationDetails? Details { get; set; }
 }

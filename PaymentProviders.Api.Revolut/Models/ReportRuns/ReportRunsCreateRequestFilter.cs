@@ -3,8 +3,7 @@ using Newtonsoft.Json;
 
 namespace PaymentProviders.Api.Revolut.Models;
 
-/// <summary>Filtering parameters to be applied to the report. For <c>settlement_report</c> and <c>custom_report</c>, <c>from</c> and <c>to</c> are evaluated against the transaction <c>created_date</c>, not the original payment-start timeframe or the <c>payment_created_date</c> and <c>payment_captured_date</c> columns.</summary>
-public class ReportRunFilter
+public class ReportRunsCreateRequestFilter
 {
     /// <summary>This parameter specifies the start boundary for filtering report data. It accepts ETC/UTC date and time in ISO 8601 format and includes all matching records on or after this timestamp. Combined with the <c>to</c> parameter, this determines the report's timeframe, including all matching records between the two values. For example, by setting the <c>from</c> parameter to <c>2021-01-01T00:00:00Z</c>, the report will include matching records from the first second of January 1, 2021, UTC, and onwards.</summary>
     [JsonProperty("from")]
@@ -19,8 +18,7 @@ public class ReportRunFilter
     [JsonProperty("entity_types")]
     public List<string>? EntityTypes { get; set; }
 
-    /// <summary>Select transactions by state to be included in the report. Value - Description; <c>completed</c> - Include transactions that reached their final successful state; <c>processing</c> - Include transactions that are still being processed; <c>cancelled</c> - Include transactions that were cancelled before final completion; <c>reverted</c> - Include transactions that were reversed after initial creation; If not provided, only <c>completed</c> transactions will be included in the report.</summary>
-    /// <seealso cref="ReportRunEntityStates"/>
+    /// <seealso cref="ReportRunsCreateRequestFilterEntityStates"/>
     [JsonProperty("entity_states")]
     public List<string>? EntityStates { get; set; }
 
@@ -31,4 +29,12 @@ public class ReportRunFilter
     /// <summary>Select transactions by location ID to be included in the report. For more information, see: Locations.</summary>
     [JsonProperty("location_id")]
     public string? LocationId { get; set; }
+
+    /// <summary>Permanent payout ID used for payouts operations.</summary>
+    [JsonProperty("payout_id")]
+    public string? PayoutId { get; set; }
+
+    /// <summary>Permanent ID of of the IC++ fee related to a payout transaction. This ID can be obtained from the <c>related_icpp_charge_id</c> column of a payout statement report.</summary>
+    [JsonProperty("icpp_charge_id")]
+    public string? IcppChargeId { get; set; }
 }
