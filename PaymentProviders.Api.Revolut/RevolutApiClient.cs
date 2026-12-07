@@ -29,6 +29,7 @@ public sealed partial class RevolutApiClient
 				? "https://merchant.revolut.com"
 				: "https://sandbox-merchant.revolut.com")
 		};
+		httpClient.DefaultRequestHeaders.UserAgent.Add(new System.Net.Http.Headers.ProductInfoHeaderValue("PaymentProviders.Api.Revolut", typeof(RevolutApiClient).Assembly.GetName().Version?.ToString(3)));
 		httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", settings.SecretKey);
 		if (settings.Timeout != null)
 			httpClient.Timeout = settings.Timeout.Value;
