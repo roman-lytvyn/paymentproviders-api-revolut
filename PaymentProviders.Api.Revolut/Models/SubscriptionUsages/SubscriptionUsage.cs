@@ -32,7 +32,7 @@ public class SubscriptionUsage
 
     /// <summary>Key-value pairs you can attach to a usage record for your own tracking and reporting purposes. Constraint - Detail; Keys - Maximum 50 keys per record; Value types - String, number, or boolean only; Number precision - Up to 20 digits before and 20 digits after the decimal point;</summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 
     /// <summary>The date and time the usage record was created in ISO 8601 format.</summary>
     [JsonProperty("created_at")]

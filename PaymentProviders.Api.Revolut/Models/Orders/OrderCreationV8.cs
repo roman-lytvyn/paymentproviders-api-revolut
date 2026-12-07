@@ -63,7 +63,7 @@ public class OrderCreationV8
 
     /// <summary>Additional information to track your orders in your system, by providing custom metadata using <c>"" : ""</c> pairs. Restrictions: - Both keys and values must be <c>string</c>s - Values cannot be <c>null</c>. - Max number of key-value pairs: <c>50</c> - Max length of values: <c>500</c> characters - Format of keys: Must start with a letter and contain only letters, digits, and underscores. Max 40 characters. Pattern: <c>^[a-zA-Z][a-zA-Z\\d_]{0,39}$</c></summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, string>? Metadata { get; set; }
 
     /// <summary>Object containing industry-specific information associated with the order. You can provide data for one or multiple industries in a single order. In the following cases, industry-specific info is required. Omitting this information may trigger additional scrutiny and risk mitigation actions by the Revolut risk team. Transaction type - Required for; <c>airline</c> - Airlines and Online Travel Agencies (OTAs); <c>car_rental</c> - Car Rental Merchants and Online Travel Agencies (OTAs); <c>crypto</c> - Crypto merchants; <c>marketplace</c> - Marketplace merchants; <c>event</c> - Event ticket sellers; <c>lodging</c> - Lodging providers;</summary>
     [JsonProperty("industry_data")]
