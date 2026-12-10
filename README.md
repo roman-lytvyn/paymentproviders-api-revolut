@@ -2,6 +2,7 @@
 
 [![pipeline status](https://img.shields.io/gitlab/pipeline-status/payments%2Fapi%2Frevolut?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/revolut/-/pipelines)
 [![coverage](https://img.shields.io/gitlab/pipeline-coverage/payments%2Fapi%2Frevolut?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/revolut/-/pipelines)
+[![endpoints](https://img.shields.io/endpoint?url=https%3A%2F%2Fgit.lytvyn.org%2Fapi%2Fv4%2Fprojects%2Fpayments%252Fapi%252Frevolut%2Fjobs%2Fartifacts%2Fmain%2Fraw%2FTestResults%2Fendpoints.json%3Fjob%3Dintegration-tests)](https://git.lytvyn.org/payments/api/revolut/-/jobs/artifacts/main/raw/TestResults/endpoints.txt?job=integration-tests)
 [![NuGet version](https://img.shields.io/nuget/v/PaymentProviders.Api.Revolut)](https://www.nuget.org/packages/PaymentProviders.Api.Revolut)
 [![NuGet downloads](https://img.shields.io/nuget/dt/PaymentProviders.Api.Revolut)](https://www.nuget.org/packages/PaymentProviders.Api.Revolut)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](https://git.lytvyn.org/payments/api/revolut/-/blob/main/LICENSE)
@@ -218,6 +219,21 @@ The unit tests need no Revolut account:
 ```
 dotnet test PaymentProviders.Api.Revolut.UnitTests
 ```
+
+The integration tests call the Revolut sandbox with its secret API key. Provide it through the REVOLUT_API_KEY
+environment variable (or a JSON file with an apiKey member, named by REVOLUT_KEY_FILE) and run:
+
+```
+dotnet test PaymentProviders.Api.Revolut.IntegrationTests
+```
+
+Without a key these tests are skipped. The webhook test additionally needs WEBHOOK_INBOX_URL and WEBHOOK_INBOX_TOKEN: it
+registers a webhook that points at a public inbox, cancels an order, waits for the real delivery and checks its
+signature.
+
+Every endpoint of the client is called, or listed with the reason in SandboxLimits.cs; the run writes
+`endpoints.txt`, which feeds the endpoints badge above. Webhook event types that a test cannot trigger are listed with their reason in
+WebhookLimits.cs.
 
 ## License
 

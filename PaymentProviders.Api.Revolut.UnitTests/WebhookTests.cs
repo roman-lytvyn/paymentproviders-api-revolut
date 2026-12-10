@@ -68,4 +68,17 @@ public class WebhookTests
 		Assert.That(notification.OrderId, Is.EqualTo("order-1"));
 		Assert.That(notification.MerchantOrderExtRef, Is.EqualTo("shop-1"));
 	}
+
+	[Test]
+	public void ReadsAnIdentifierThatArrivesAsANumber()
+	{
+		var notification = RevolutWebhookVerifier.Parse("""{"event":"PAYOUT_INITIATED","payout_id":42,"id":null}""");
+
+		Assert.That(notification.PayoutId, Is.EqualTo("42"));
+		Assert.That(notification.Id, Is.Null);
+	}
+
+	[Test]
+	public void RejectsABodyWithoutAnEvent() =>
+		Assert.Throws<ArgumentException>(() => RevolutWebhookVerifier.Parse("null"));
 }

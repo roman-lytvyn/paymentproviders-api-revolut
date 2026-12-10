@@ -4,6 +4,7 @@ using PaymentProviders.Api.Revolut.Models;
 namespace PaymentProviders.Api.Revolut.Webhooks;
 
 /// <summary>The body of a webhook. Which identifiers are filled depends on the kind of event.</summary>
+[JsonConverter(typeof(RevolutWebhookEventConverter))]
 public class RevolutWebhookEvent
 {
 	/// <seealso cref="WebhookEvents"/>
