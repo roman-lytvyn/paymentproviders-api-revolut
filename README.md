@@ -22,7 +22,11 @@ dotnet add package PaymentProviders.Api.Revolut
 
 ## Quick start
 
-Take the secret key of the Merchant API from your Revolut Business account, then create an order:
+1. Sign in to [Revolut Business](https://business.revolut.com/) and open Merchant > APIs (the sandbox merchant account
+   is separate: [sandbox](https://sandbox-business.revolut.com/)).
+2. Copy the secret key of the Merchant API. See the
+   [Merchant API docs](https://developer.revolut.com/docs/merchant/merchant-api).
+3. Create an order:
 
 ```csharp
 using PaymentProviders.Api.Revolut;
